@@ -122,7 +122,7 @@ def main() -> int:
     expect("function renderTalkSentence" in html and "I presented" in html, "talk entries should render as complete first-person sentences", failures)
     expect("const isISOYearMonth" in html and "month: 'short'" in html, "news and talks should support month-level dates without inventing a day", failures)
     expect("Intl.DateTimeFormat('en-US'" in html, "news and talks dates should use a stable English date format", failures)
-    expect("String(b.date || '').localeCompare(String(a.date || ''))" in html, "news and talks should be sorted newest first", failures)
+    expect("String(b.sortDate || b.date || '').localeCompare(String(a.sortDate || a.date || ''))" in html, "news and talks should be sorted newest first with optional editorial placement", failures)
     expect(".feed-scroll" in css and "overflow-y: auto" in css and "max-height" in css, "news and talks feeds should use compact scrollable containers", failures)
     expect("actions/deploy-pages@v5" in deploy_pages, "GitHub Pages should deploy through the official deploy-pages action", failures)
     expect("workflow_run:" in deploy_pages and "Update publications.json (Semantic Scholar Author)" in deploy_pages, "GitHub Pages deployment should also run after the publications update workflow completes", failures)
@@ -149,9 +149,9 @@ def main() -> int:
         expect(isinstance(news_items, list) and len(news_items) >= 20, "news should contain at least twenty dated academic updates", failures)
         if isinstance(news_items, list):
             titles = [str(item.get("title", "")) for item in news_items if isinstance(item, dict)]
-            dates = [str(item.get("date", "")) for item in news_items if isinstance(item, dict)]
+            dates = [str(item.get("sortDate") or item.get("date", "")) for item in news_items if isinstance(item, dict)]
             expect(len(titles) == len(set(titles)), "news should not contain duplicate titles", failures)
-            expect(dates == sorted(dates, reverse=True), "news data should be ordered newest first", failures)
+            expect(dates == sorted(dates, reverse=True), "news data should follow display-date ordering", failures)
             expect(
                 any("Yuegang Li" in str(item.get("title", "")) and "PhD graduation" in str(item.get("title", "")) for item in news_items if isinstance(item, dict)),
                 "news should include Dr. Yuegang Li's PhD graduation",

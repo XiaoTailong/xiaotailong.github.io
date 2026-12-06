@@ -365,7 +365,8 @@
         if (!data || !Array.isArray(data.items) || data.items.length === 0) return;
 
         const items = [...data.items]
-          .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+          // Optional sort dates allow editorial placement without changing event dates.
+          .sort((a, b) => String(b.sortDate || b.date || '').localeCompare(String(a.sortDate || a.date || '')))
           .slice(0, NEWS_TALK_LIMIT);
         const newsEl = document.getElementById('newsList');
         if (!newsEl) return;
