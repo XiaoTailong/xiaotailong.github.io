@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "source": {
     "name": "Semantic Scholar",
     "via": "author:30425271"
@@ -101,15 +101,17 @@
       "selected": false
     },
     {
-      "doi": "",
+      "doi": "10.48550/arXiv.2610.19778",
       "title": "Computational compressive imaging reconstruction with a simulated-annealing-based Ising solver",
       "authors": "Ze Zheng, Xiao-Yan Wu, Hang Xu, Jing-Zheng Huang, Tai-Long Xiao, G. Zeng",
-      "venue": "",
+      "venue": "arXiv.org",
       "year": 2026,
       "url": "https://www.semanticscholar.org/paper/fece7f31354531438662933f324e9e6a996a674a",
       "citationCount": 0,
       "publicationDate": "2026-10-14T00:00:00",
-      "publicationTypes": [],
+      "publicationTypes": [
+        "JournalArticle"
+      ],
       "selected": false
     },
     {
