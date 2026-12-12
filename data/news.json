@@ -1,6 +1,12 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-12",
   "items": [
+    {
+      "date": "2026-12-11",
+      "title": "Donghua University",
+      "type": "Invited talk",
+      "note": "Invited by Prof. Xueqin Jiang"
+    },
     {
       "date": "2026-12-05",
       "title": "the inaugural CCF Shanghai Quantum Computing Sub-forum",
