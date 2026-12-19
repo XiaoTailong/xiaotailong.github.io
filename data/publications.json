@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "source": {
     "name": "Semantic Scholar",
     "via": "author:30425271"
   },
   "counts": {
-    "total": 42
+    "total": 43
   },
   "items": [
     {
@@ -83,6 +83,18 @@
       "url": "https://www.semanticscholar.org/paper/7e0a4fe3642bb98265c6627a5ad8ec50599170f1",
       "citationCount": 0,
       "publicationDate": "2026-07-07T00:00:00",
+      "publicationTypes": [],
+      "selected": false
+    },
+    {
+      "doi": "",
+      "title": "Interactive Quantum Machine Learning with Recurrence-Regulated Entanglement",
+      "authors": "Tai-Long Xiao, Xiao-Yang Deng, Jing-Kun Liu, Yi-Wei Sun, Yi Yang, Hao Xiong, Jian-Ping Fan, Gui-Hua Zeng",
+      "venue": "",
+      "year": 2026,
+      "url": "https://www.semanticscholar.org/paper/6e3a1e72e1c40bc84ba9ecbecf1d20c5421ce0d7",
+      "citationCount": 0,
+      "publicationDate": "2026-12-17T00:00:00",
       "publicationTypes": [],
       "selected": false
     },
@@ -501,7 +513,7 @@
     {
       "doi": "10.1088/1361-6455/ab0b2a",
       "title": "Passive-state preparation in continuous-variable measurement-device-independent quantum key distribution",
-      "authors": "Dong-Yun Bai, Peng Huang, Yiqun Zhu, Hongxin Ma, Tai-Long Xiao, Tao Wang, Guihua Zeng",
+      "authors": "Dong-Yun Bai, P. Huang, Yiqun Zhu, Hongxin Ma, Tai-Long Xiao, Tao Wang, Guihua Zeng",
       "venue": "Quantum Information Processing",
       "year": 2019,
       "url": "https://www.semanticscholar.org/paper/f475fc9df65a9e36380e9eaa41c92b20fc5da846",
