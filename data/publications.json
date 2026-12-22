@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "source": {
     "name": "Semantic Scholar",
     "via": "author:30425271"
@@ -531,7 +531,7 @@
       "venue": "Scientific Reports",
       "year": 2019,
       "url": "https://www.semanticscholar.org/paper/68b9527a6a08586914e5d3452610f126af27fc0a",
-      "citationCount": 16,
+      "citationCount": 17,
       "publicationDate": "2019-08-27T00:00:00",
       "publicationTypes": [
         "JournalArticle"
