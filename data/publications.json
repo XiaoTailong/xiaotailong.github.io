@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "source": {
     "name": "Semantic Scholar",
     "via": "author:30425271"
   },
   "counts": {
-    "total": 44
+    "total": 45
   },
   "items": [
     {
@@ -83,6 +83,20 @@
       "publicationDate": "",
       "publicationTypes": [
         "JournalArticle"
+      ],
+      "selected": false
+    },
+    {
+      "doi": "10.23919/icfeeiecps00104.2026.00014",
+      "title": "Object-Routed Evaluation of Hybrid Quantum–Classical Models for Defect Recognition in Power Inspection",
+      "authors": "Yi-Wei Sun, Yi Yang, Jin-Feng Zheng, Xiao-Yang Deng, Tai-Long Xiao",
+      "venue": "2026 3rd International Conference on the Frontiers of Electronic, Electrical and Information Engineering (ICFEEIE)",
+      "year": 2026,
+      "url": "https://www.semanticscholar.org/paper/659123b871baf9a386adc235280cc5e912da73a3",
+      "citationCount": 0,
+      "publicationDate": "2026-08-01T00:00:00",
+      "publicationTypes": [
+        "Conference"
       ],
       "selected": false
     },
