@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>The Future of Computing</title>
+<style>
+:root {color-scheme:dark;background:#00020f;color:#f9faff;font-family:"Avenir Next","Helvetica Neue","Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.link:focus-visible{outline:2px solid #9ad8ff;outline-offset:4px;border-radius:4px}
+[hidden]{display:none!important}
+main{width:100%;max-width:2260px;position:relative;container-type:inline-size}
+.composition{position:relative;aspect-ratio:16/9;isolation:isolate}
+header{position:absolute;top:0;left:0;right:0;height:10.65cqw;display:grid;place-items:center;text-align:center}
+.intro{padding-top:.68cqw}
+h1,h2,p{margin:0}
+h1{font:400 4.05cqw/1.12 Baskerville,"Times New Roman",serif;letter-spacing:-.021em}
+p{color:#c2cede;font-size:1.413cqw;font-weight:400;line-height:1.48;margin:.76cqw auto 0;max-width:89cqw;text-wrap:balance}
+[lang|=zh] h1{font:500 3.33cqw/1.3 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.08em}
+.figure{position:absolute;left:1.85%;width:96.3%;top:10.88cqw;aspect-ratio:1983/793}
+.art,.routes,#lights{position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none}
+.art{user-select:none;object-fit:contain}
+.routes{overflow:visible}
+#lights{mix-blend-mode:screen}
+#hits{pointer-events:none}
+.link{pointer-events:stroke;stroke:transparent;fill:none;cursor:pointer;stroke-width:84;stroke-linecap:round;outline:none!important}
+.link.outer{stroke-width:57}
+.subject{position:absolute;top:21%;height:57%;width:25%;border-radius:50%}
+.subject.q{left:12.7%}.subject.p{right:12.7%;width:27%}.subject.ai{left:44%;width:12%;height:25%;top:37%}
+.node-labels{position:absolute;left:0;right:0;bottom:2.25cqw;display:grid;align-items:baseline;justify-items:center;grid-template-columns:repeat(3,1fr);padding:0 13cqw;gap:0}
+.node-labels button{font-size:2.08cqw;line-height:1.21;letter-spacing:-.025em;font-weight:500;white-space:nowrap}
+.node-labels .q{color:#94d6ff}
+.node-labels .p{color:#ffd298}
+.node-labels .ai{font-size:1.65cqw;color:#e1dafc;font-weight:450;letter-spacing:-.005em}
+.node-labels button:hover{color:white}
+.ui{position:absolute;top:1.42cqw;right:2.05cqw;display:flex;gap:.3cqw;align-items:center}
+.tool{width:clamp(28px,2.26cqw,49px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:#96a4c2;transition:color .15s,background .15s}
+.tool:hover,.tool:focus-visible,.tool[aria-pressed=true]:not(#playPause){color:#f4fbff;background:#19203c}
+.tool svg{display:block;width:57%;height:auto;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#lang{font-size:clamp(13px,1cqw,20px)}
+#detail{width:100%;padding-top:.5cqw;display:grid;justify-items:center;gap:.38cqw}
+#line{font-size:1.18cqw;line-height:1.45;font-weight:550;letter-spacing:.012em;display:flex;align-items:center;justify-content:center;gap:.6em}
+#line .q{color:#96dbff}#line .p{color:#ffd08e}#line .ai{color:#e0d7ff}
+#future{font-size:.88em;color:#f3d2a1;border-left:1px solid #8d8067;padding-left:.75em;margin-left:.1em}
+h2{font-weight:500;font-size:2.4cqw;line-height:1.22;letter-spacing:-.025em}
+#question{margin:0;font-size:1.34cqw;max-width:90cqw;line-height:1.46}
+#readout{display:flex;align-items:center;gap:.5em;font-variant-numeric:tabular-nums;color:#a9b9ce;font-size:clamp(12px,1cqw,19px);position:absolute;top:1.42cqw;left:2cqw}
+
+#playPause[aria-pressed=false] .pauseMark,#playPause[aria-pressed=true] .playMark{display:none}
+#live{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.route,.outer-trace{transition:opacity .24s}
+.has-choice .route:not(.lit){opacity:.22}
+.halo{opacity:0;transition:opacity .24s}
+.lit .halo{opacity:1}
+.route .marker{transform-box:fill-box;transform-origin:50% 50%;transition:scale .2s}
+.lit .marker{scale:1.28}
+.print .ui,.print #readout{display:none!important}
+@media(max-width:760px){
+  body{align-items:center}
+  .composition{aspect-ratio:auto;display:flex;flex-direction:column;justify-content:center;padding:0 0 23px}
+  header{position:relative;min-height:171px;height:auto;margin-top:47px;padding:4px 3vw 14px}
+  .intro{padding:0}h1{font-size:clamp(27px,7.6vw,42px);letter-spacing:-.025em;line-height:1.18}
+  [lang|=zh] h1{font-size:clamp(27px,7vw,40px)}
+  p{font-size:clamp(14px,3.55vw,18px);max-width:min(92vw,560px);margin-top:12px;line-height:1.52}
+  .figure{position:relative;left:0;top:auto;width:100%;flex-shrink:0}
+  .node-labels{position:relative;bottom:auto;text-align:center;padding:0 4%;align-items:start;margin-top:13px;grid-template-columns:1fr .78fr 1fr}
+  .node-labels button,.node-labels .ai{font-size:clamp(13px,3.65vw,20px);line-height:1.32;white-space:normal;letter-spacing:-.01em}
+  .node-labels .ai{font-size:clamp(12px,3.28vw,19px);line-height:1.48}.node-labels span{display:block}
+  .ui{right:8px;top:5px;gap:4px}
+  .tool{width:38px}#lang{font-size:15px}
+  #readout{left:6px;top:5px;gap:3px}
+  #detail{gap:6px;padding:0}#line{font-size:clamp(11px,2.92vw,16px);flex-wrap:wrap;row-gap:2px}
+  h2{font-size:clamp(20px,5.4vw,32px);text-wrap:balance}
+  #question{font-size:clamp(14px,3.55vw,18px);max-width:min(92vw,560px)}
+  .link{stroke-width:125px}.link.outer{stroke-width:110px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.ui,#readout{display:none!important}body{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main aria-label="Research vision">
+<div class="composition" id="hero">
+<header>
+ <div class="intro" id="intro">
+  <h1 id="headline">The Future of Computing</h1>
+  <p id="vision">Using AI to shape the future of computing, and exploring new computing paradigms to advance AI.</p>
+ </div>
+ <div id="detail" hidden>
+  <div id="line"><span id="from"></span><span aria-hidden="true">→</span><span id="to"></span><span id="future" hidden>Future direction</span></div>
+  <h2 id="topic"></h2><p id="question"></p>
+ </div>
+</header>
+<div class="figure">
+<img alt="A blue Bloch sphere and a golden photonic chip inside two luminous loops. A neural network connects them where the loops cross." width="1983" height="793" class="art" src="double-loop.png" draggable="false">
+<svg class="routes" viewBox="0 0 1983 793" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+ <linearGradient id="fine" gradientUnits="userSpaceOnUse" x1="490" x2="1493" y1="0" y2="0"><stop stop-color="#66cbff"/><stop offset=".5" stop-color="#e9dcff"/><stop offset="1" stop-color="#ffbd69"/></linearGradient>
+ <filter id="blur" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter>
+ </defs><g id="ink"></g>
+</svg>
+<canvas id="lights" aria-hidden="true"></canvas>
+<button class="subject q" tabindex="-1" data-area="q"></button><button class="subject p" tabindex="-1" data-area="p"></button><button class="subject ai" tabindex="-1" data-area="ai"></button>
+<svg class="routes" id="hits" viewBox="0 0 1983 793" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Six research directions"></svg>
+</div>
+<div class="node-labels">
+ <button class="q" data-area="q">Quantum <span>Computing</span></button>
+ <button class="ai" data-area="ai">Artificial <span>Intelligence</span></button>
+ <button class="p" data-area="p">Photonic <span>Computing</span></button>
+</div>
+<div class="ui">
+ <button class="tool" id="lang" aria-label="中文" title="中文">中</button>
+ <button class="tool" id="explore" aria-label="Explore research directions" aria-pressed="false">
+ <svg viewBox="0 0 24 24" aria-hidden="true" class="openMark"><circle cx="12" cy="12" r="9"/><path d="M8.4 15.6 10.3 10.3 15.6 8.4 13.7 13.7Z"/></svg>
+ <svg viewBox="0 0 24 24" aria-hidden="true" class="closeMark" hidden><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ <button class="tool" id="playPause" aria-pressed="true" aria-label="Pause animation">
+ <svg viewBox="0 0 24 24" aria-hidden="true" class="pauseMark"><path d="M8 5v14M16 5v14" stroke-width="2.8"/></svg>
+ <svg viewBox="0 0 24 24" aria-hidden="true" class="playMark"><path d="M6 4l13 8-13 8z" fill="currentColor" stroke="none"/></svg></button>
+</div>
+<div id="readout" hidden>
+ <button class="tool" id="prev" aria-label="Previous direction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <span id="count"></span>
+ <button class="tool" id="next" aria-label="Next direction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div aria-live="polite" id="live"></div>
+</div>
+</main>
+<script>
+
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const param=new URLSearchParams(location.search);
+const poster=param.has('poster');
+if(poster)document.documentElement.classList.add('print');
+const diagram=$('#hero'),canvas=$('#lights'),ctx=canvas.getContext('2d',{alpha:true});
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+let zh=param.get('lang')==='zh',playing=!media.matches&&!poster, active=-1, locked=false,hoverId=0,visible=true;
+const names={q:['Quantum Computing','量子计算'],p:['Photonic Computing','光智能计算'],ai:['Artificial Intelligence','人工智能']};
+const relation=[
+ ['q','ai','Quantum learning','量子学习','How can quantum states and measurements give AI new ways to represent and learn from data?','如何利用量子态和测量，为人工智能探索新的数据表示与学习方法？'],
+ ['ai','q','Quantum circuit optimization','量子线路优化','Can AI find shorter quantum circuits that are less sensitive to noise?','在器件约束下，AI 能否找到更短、对噪声更稳健的量子线路？'],
+ ['p','ai','Optical inference','光学推理','How can light carry out many of a neural network’s calculations in parallel?','怎样利用光的并行传播与干涉，实现神经网络推理中的矩阵运算？'],
+ ['ai','p','Inverse photonic design','光子器件逆向设计','Can AI work backward from a desired optical response to design a photonic device?','给定期望的光学响应，AI 能否反推出波导结构和器件参数？'],
+ ['q','p','Quantum-inspired architectures','量子启发的光计算架构','How might quantum circuit design inspire new ways to compute with light?','量子线路的设计思想，能为光计算带来哪些新的架构和计算范式？'],
+ ['p','q','Photonic readout and control','光计算辅助量子测控','Could high-speed, high-bandwidth photonic processors read qubit signals and deliver real-time feedback?','未来能否借助高速、大带宽的光计算系统，处理量子读出信号并实现实时反馈控制？']
+];
+const tracks=[
+'M69 409 C72 237 303 76 501 102 C681 110 762 221 898 338',
+'M898 445 C754 578 647 693 473 693 C287 694 69 571 69 409',
+'M1904 403 C1908 233 1705 95 1492 100 C1295 102 1209 227 1084 338',
+'M1084 445 C1210 565 1311 693 1503 694 C1709 694 1902 565 1904 403',
+'M499 44 C640 -1 1339 -1 1489 44',
+'M1489 748 C1318 790 665 790 499 748'
+];
+const shades=['#56c8ff','#56c8ff','#ffb666','#ffb666','#ffe6b1','#97dcff'];
+const ns='http://www.w3.org/2000/svg';
+const tag=(parent,k,props)=>{const a=document.createElementNS(ns,k);for(const [key,val] of Object.entries(props))a.setAttribute(key,val);parent.append(a);return a};
+const routes=tracks.map((d,i)=>{
+ const long=i>=4, hue=shades[i];
+ const g=tag($('#ink'),'g',{class:'route'});
+ const line=(args)=>tag(g,'path',{d,fill:'none','stroke-linecap':'round',...args});
+ const dash=i===5?'9 13':'none';
+ line({class:'halo',stroke:hue,'stroke-dasharray':dash,'stroke-width':long?8:21,filter:'url(#blur)','stroke-opacity':long?.44:.57});
+ line({class:'halo',stroke:'#fff','stroke-width':long?2.5:3.2,'stroke-opacity':.86,'stroke-dasharray':dash});
+ const guide=line({stroke:long?'url(#fine)':'transparent','stroke-dasharray':dash,'stroke-width':long?2.25:1,opacity:long?.74:0});
+ const len=guide.getTotalLength(), pts=Array.from({length:401},(_,i)=>guide.getPointAtLength(len*i/400));
+ const at=t=>{const u=Math.min(Math.max(t,0),1)*400,k=Math.min(Math.floor(u),399),s=u-k,m=pts[k],n=pts[k+1];return {x:m.x+(n.x-m.x)*s,y:m.y+(n.y-m.y)*s}};
+ const u=long?.996:[.825,.18,.827,.18][i];
+ const m=at(u),a=at(u-.012),b=at(u+.012),theta=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+ if(long)tag(g,'circle',{cx:pts[0].x,cy:pts[0].y,r:4.3,fill:i===4?'#91dcff':'#ffbf77'});
+ const mark=tag(g,'g',{transform:'translate('+m.x+' '+m.y+') rotate('+theta+')'});
+ const tip=long?'M10 0 -13 -7 -8 0 -13 7 Z':'M18 0 -15 -12 -8 0 -15 12 Z';
+ if(!long)tag(mark,'path',{d:tip,fill:'#03061a',stroke:'#03061a','stroke-width':8,'stroke-linejoin':'round',opacity:'.72',filter:'url(#blur)'});
+ tag(mark,'path',{class:'marker',d:tip,fill:long?hue:'#fff',stroke:long?hue:'#111736','stroke-width':long?1.7:2.3,'stroke-linejoin':'round'});
+ const hit=tag($('#hits'),'path',{d,tabindex:0,role:'button',class:long?'link outer':'link','aria-pressed':'false'});
+ return {g,hit,at,len};
+});
+const tau=Math.PI*2;
+const sprites=shades.concat(['#d1afff','#ffffff']).map(col=>{
+ const s=document.createElement('canvas');s.width=s.height=128;const c=s.getContext('2d');
+ const grad=c.createRadialGradient(64,64,0,64,64,64);grad.addColorStop(0,'white');grad.addColorStop(.063,'white');grad.addColorStop(.14,col+'e1');grad.addColorStop(.32,col+'77');grad.addColorStop(.55,col+'2e');grad.addColorStop(1,col+'00');
+ c.fillStyle=grad;c.fillRect(0,0,128,128);return s;
+});
+function flare(x,y,r,i,alpha=1){
+ ctx.globalAlpha=Math.max(0,Math.min(1,alpha));
+ ctx.drawImage(sprites[i],x-r,y-r,2*r,2*r);
+}
+function streak(r,t,i,a){
+ const m=r.at(t),fade=Math.min(1,t*9,(1-t)*10)*a;
+ if(fade<=0)return;
+ const outer=i>3;
+ for(let j=1;j<=14;j++){
+  const tail=r.at(t-j*.0048),head=r.at(t-(j-1)*.0048);
+  ctx.globalAlpha=(1-j/15)*fade*(outer?.82:.75);
+  ctx.strokeStyle=j<6?'#ffffff':shades[i];ctx.lineWidth=(outer?3.2:5)*(1-j/18);
+  ctx.beginPath();ctx.moveTo(tail.x,tail.y);ctx.lineTo(head.x,head.y);ctx.stroke();
+ }
+ flare(m.x,m.y,outer?21:43,i,fade);
+ flare(m.x,m.y,outer?9:19,7,fade);
+}
+function draw(t){
+ const size=canvas.width/1983;
+ ctx.setTransform(size,0,0,canvas.height/793,0,0);
+ ctx.clearRect(0,0,1983,793);ctx.lineCap='round';ctx.globalCompositeOperation='lighter';
+ for(let i=0;i<6;i++){
+  const outer=i>=4, strength=active<0?(outer?.74:.88):(active===i?1:.075);
+  const s=(t*(outer?2:3)+(i===4?.23:i===5?.72:(i%2===0?.64:.04)))%1;
+  streak(routes[i],s,i,strength);
+  if(!outer){
+   const n=routes[i].at((s+.44)%1);
+   flare(n.x,n.y,18,i,.73*strength*Math.min(1,((s+.44)%1)*10,(1-((s+.44)%1))*10));
+  }
+ }
+ // Cascade through the four columns of the neural network.
+ for(let x=0;x<4;x++)for(let y=0;y<4;y++){
+  const wave=Math.pow(.5+.5*Math.cos(tau*(t*3+.456-x*.104-y*.163)),4);
+  flare(895.7+x*63.1,337+y*35.9,13+wave*16,6,(active>=4?.23:.9)*(.15+.85*wave));
+ }
+ const q=(.55+.44*Math.cos(tau*3*t))*(active===2||active===3?.24:1);
+ flare(623,265,32+q*19,0,q);flare(501,394,24,0,q*.65);
+ const v=(3*t+.32)%1;
+ for(let k=-1;k<2;k++){
+  const shift=(v+k*.115+1)%1;
+  const x=(k===1?1300:1285)+(k===1?365:415)*shift;
+  const smooth=(x0,x1)=>{const r=Math.max(0,Math.min(1,(x-x0)/(x1-x0)));return r*r*(3-2*r)};
+  const bend=smooth(1397,1442),release=smooth(1546,1588);
+  const y=[342,381,421][k+1] - [18,18,21][k+1]*bend + [16,16,17][k+1]*release;
+  flare(x,y,17+(k===0?10:0),2,Math.sin(shift*Math.PI)*(active===0||active===1?.12:.78));
+ }
+ ctx.globalAlpha=1;
+}
+let clock=0,frameHandle=0,stamp=0;
+function frame(ts){
+ if(!playing||!visible||document.hidden){frameHandle=0;return}
+ if(!stamp)stamp=ts;
+ if(ts-stamp>30){
+  clock=(clock+Math.min(80,ts-stamp)/12000)%1;
+  stamp=ts;draw(clock);
+ }
+ frameHandle=requestAnimationFrame(frame);
+}
+function schedule(){
+ if(frameHandle)cancelAnimationFrame(frameHandle);
+ stamp=0;frameHandle=0;
+ if(playing&&visible&&!document.hidden)frameHandle=requestAnimationFrame(frame);
+}
+function resize(){
+ const w=poster?1983:Math.max(640,Math.min(2200,Math.round($('.figure').clientWidth*devicePixelRatio)));
+ canvas.width=w;canvas.height=Math.round(w*793/1983);draw(clock);
+}
+new ResizeObserver(resize).observe($('.figure'));
+new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()}).observe(diagram);
+document.addEventListener('visibilitychange',schedule);
+
+const title=(el,s)=>{el.title=s;el.setAttribute('aria-label',s)};
+const tr=(e,c)=>zh?c:e;
+const areaMap={q:[0,1,4],p:[2,3,5],ai:[1,3,0,2]};
+function describe(n){
+ const [a,b]=relation[n];return names[a][+zh]+' → '+names[b][+zh]+' · '+relation[n][2+Number(zh)]+(n===5?tr(' (future direction)','（未来方向）'):'');
+}
+function update(){
+ const current=active>=0;
+ diagram.classList.toggle('has-choice',current);
+ $('#intro').hidden=current;$('#detail').hidden=!current;
+ $('#readout').hidden=!locked;
+ $('#explore').setAttribute('aria-pressed',String(locked));
+ $('#explore .openMark').toggleAttribute('hidden',locked);
+ $('#explore .closeMark').toggleAttribute('hidden',!locked);
+ title($('#explore'),locked?tr('Back to overview','返回全图'):tr('Explore six research directions','浏览六个研究方向'));
+ $('#count').textContent=(active+1)+' / 6';
+ routes.forEach(({g,hit},i)=>{g.classList.toggle('lit',active===i);hit.setAttribute('aria-pressed',String(locked&&active===i))});
+ if(current){
+   const [a,b]=relation[active];
+   $('#from').className=a;$('#from').textContent=names[a][+zh];$('#to').className=b;$('#to').textContent=names[b][+zh];
+   $('#future').hidden=active!==5;
+   $('#topic').textContent=relation[active][2+Number(zh)];
+   $('#question').textContent=relation[active][4+Number(zh)];
+ }
+ $('#live').textContent=locked?describe(active)+' '+$('#question').textContent:'';
+ draw(clock);
+}
+function motion(){
+ $('#playPause').setAttribute('aria-pressed',String(playing));
+ title($('#playPause'),playing?tr('Pause animation','暂停动画'):tr('Play animation','播放动画'));
+ schedule();
+}
+function language(){
+ document.documentElement.lang=tr('en','zh-CN');
+ $('#headline').textContent=tr('The Future of Computing','未来计算');
+ $('#vision').textContent=tr('Using AI to shape the future of computing, and exploring new computing paradigms to advance AI.','用人工智能探索未来的计算方式，用新的计算范式拓展人工智能的能力。');
+ $('#future').textContent=tr('Future direction','未来方向');
+ $('#lang').textContent=tr('中','EN');title($('#lang'),tr('切换到中文','Switch to English'));
+ title($('#prev'),tr('Previous direction','上一个方向'));title($('#next'),tr('Next direction','下一个方向'));
+ $('main').setAttribute('aria-label',tr('Research vision','研究愿景'));
+ $('#hits').setAttribute('aria-label',tr('Explore six research directions','了解六个研究方向'));
+ $('.art').alt=tr('A blue Bloch sphere and a golden photonic chip inside two luminous loops. A neural network connects them where the loops cross. The dashed return path is prospective.','蓝色量子态球和金色光子芯片分别位于双环内部，人工智能网络在两环交汇处连接二者。外围虚线代表未来的研究方向。');
+ all('[data-area]').forEach(b=>{
+  const key=b.dataset.area,label=names[key][+zh],words=label.split(' ');
+  if(!b.classList.contains('subject'))b.innerHTML=zh?label:words[0]+' <span>'+words[1]+'</span>';
+  b.setAttribute('aria-label',label+tr(' · Explore related directions',' · 查看相关研究方向'));
+ });
+ routes.forEach(({hit},i)=>hit.setAttribute('aria-label',describe(i)));
+ update();motion();
+}
+function show(n,pin=true){
+ clearTimeout(hoverId);locked=pin&&n>=0;active=n;update();
+}
+function cycle(delta){show((active+delta+6)%6)}
+function bind(el,n,mode){
+ const preview=()=>{if(!locked)show(n,false)};
+ el.onpointerenter=e=>{
+  if(locked||e.pointerType!=='mouse')return;
+  clearTimeout(hoverId);hoverId=setTimeout(preview,mode?360:150);
+ };
+ el.onpointerleave=()=>{clearTimeout(hoverId);if(!locked)hoverId=setTimeout(()=>{if(!locked)show(-1)},130)};
+ el.onfocus=()=>{if(el.matches(':focus-visible')&&!locked)preview()};
+ el.onblur=()=>{if(!locked)show(-1)};
+ el.onclick=()=>{
+   if(mode){
+     const indices=areaMap[mode];
+     show(!locked?indices[0]:indices[(indices.indexOf(active)+1)%indices.length]);
+   }else show(locked&&active===n?-1:n);
+ };
+ if(!mode)el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}};
+}
+routes.forEach(({hit},i)=>bind(hit,i,null));
+all('[data-area]').forEach(el=>bind(el,areaMap[el.dataset.area][0],el.dataset.area));
+$('#explore').onclick=()=>show(locked?-1:Math.max(active,0));
+$('#lang').onclick=()=>{zh=!zh;language()};
+$('#prev').onclick=()=>cycle(-1);$('#next').onclick=()=>cycle(1);
+$('#playPause').onclick=()=>{playing=!playing;motion()};
+media.addEventListener('change',()=>{playing=!media.matches&&!poster;motion()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')show(-1);
+ if(e.key==='ArrowRight')cycle(1);
+ if(e.key==='ArrowLeft')cycle(-1);
+});
+document.addEventListener('click',e=>{if(!e.target.closest('button,.link')&&locked)show(-1)});
+resize();language();
+if(poster){window.renderAt=t=>{clock=t;draw(t)}}
+</script>
+</body></html>

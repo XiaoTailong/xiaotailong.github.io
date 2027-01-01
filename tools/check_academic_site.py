@@ -17,7 +17,7 @@ NEWS = ROOT / "data" / "news.json"
 PUBLICATIONS = ROOT / "data" / "publications.json"
 SELECTED_DOIS = ROOT / "data" / "selected_dois.txt"
 DEPLOY_PAGES_WORKFLOW = ROOT / ".github" / "workflows" / "deploy-pages.yml"
-RESEARCH_MAP = ROOT / "photos" / "research-map.png"
+RESEARCH_MAP = ROOT / "photos" / "future-computing" / "index.html"
 
 
 class SiteParser(HTMLParser):
@@ -109,9 +109,25 @@ def main() -> int:
     expect("radial-gradient" not in combined and "#9b7bff" not in combined and "#5b8cff" not in combined, "remove portfolio-style gradients and purple/blue brand colors", failures)
     expect(not re.search(r"border-radius\s*:\s*(1[0-9]|[2-9][0-9])px", css), "card radii should stay 8px or below", failures)
     expect("Open positions" in visible_text or "Prospective students" in visible_text, "hero should include a clear academic recruiting/contact signal", failures)
-    expect(RESEARCH_MAP.exists(), "about section research interest map image should exist at photos/research-map.png", failures)
-    expect('class="research-map"' in html and 'src="photos/research-map.png"' in html, "about section should include the research interest map figure", failures)
-    expect(".research-map" in css and "max-width" not in css.split(".research-map", 1)[1].split("}", 1)[0], "research interest map should use responsive CSS instead of a fixed max-width", failures)
+    about = html.partition('id="about"')[2].partition("</section>")[0]
+    map_url = RESEARCH_MAP.relative_to(ROOT).as_posix()
+    figure = about.partition('class="research-map"')[2].partition("</figure>")[0]
+    frame = re.search(r"<iframe\b[^>]*>", figure)
+    expect(
+        frame is not None and f'src="{map_url}"' in frame[0] and 'title="' in frame[0],
+        "About should embed the interactive research map in a titled iframe",
+        failures,
+    )
+    expect(f'href="{map_url}"' in figure, "the research map should also open independently", failures)
+    expect(RESEARCH_MAP.is_file(), f"missing interactive research map at {map_url}", failures)
+    if RESEARCH_MAP.is_file():
+        art = "double-loop.png"
+        expect(
+            f'src="{art}"' in RESEARCH_MAP.read_text(encoding="utf-8") and RESEARCH_MAP.with_name(art).is_file(),
+            "the interactive research map should load its local artwork",
+            failures,
+        )
+    expect(".research-map iframe" in css and "@container" in css, "the map should adapt to its available width", failures)
     expect("every spring semester" in visible_text.lower(), "teaching section should state that the course is offered every spring", failures)
     expect("data/selected_dois.txt" in html, "homepage should read representative-paper DOIs from data/selected_dois.txt instead of relying on manual edits to generated JSON", failures)
     expect("For the complete and automatically updated publication list" in visible_text and "Google Scholar" in visible_text, "Selected Publications should include a Google Scholar note for the full publication list", failures)

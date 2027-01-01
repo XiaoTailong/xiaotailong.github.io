@@ -298,21 +298,38 @@ h3 {
   margin-bottom: 0;
 }
 
-.research-map {
-  width: min(100%, 620px);
-  margin: 24px 0 0;
+#about .section-grid {
+  row-gap: 24px;
 }
 
-.research-map img {
+.research-map {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  margin: 0;
+}
+
+.research-map iframe {
   display: block;
   width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
+  aspect-ratio: 16 / 9;
+  border: 0;
   border-radius: 8px;
-  background: var(--paper);
+  background: #00020f;
+}
+
+/* Match the compact layout inside the interactive figure. */
+@container (max-width: 760px) {
+  .research-map iframe {
+    aspect-ratio: auto;
+    height: calc(322px + 40cqw);
+  }
 }
 
 .research-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
   margin-top: 8px;
   color: var(--muted);
   font-family: var(--sans);
