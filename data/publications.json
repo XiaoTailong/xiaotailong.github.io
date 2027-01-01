@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "source": {
     "name": "Semantic Scholar",
     "via": "author:30425271"
   },
   "counts": {
-    "total": 45
+    "total": 46
   },
   "items": [
     {
@@ -122,6 +122,20 @@
       "citationCount": 0,
       "publicationDate": "2026-12-17T00:00:00",
       "publicationTypes": [],
+      "selected": false
+    },
+    {
+      "doi": "10.1002/advs.79289",
+      "title": "Incorporating Rank-Unconstrained Coupling and External Field via an Incoherent Modulated Spatial Photonic Ising Machine.",
+      "authors": "Ze Zheng, Yue-Gang Li, Hang Xu, Jing-Zheng Huang, Tai-Long Xiao, G. Zeng",
+      "venue": "Advancement of science",
+      "year": 2026,
+      "url": "https://www.semanticscholar.org/paper/cab760bacadbd8b8c7067baa3ab47de0cc9cf005",
+      "citationCount": 0,
+      "publicationDate": "2026-12-31T00:00:00",
+      "publicationTypes": [
+        "JournalArticle"
+      ],
       "selected": false
     },
     {
